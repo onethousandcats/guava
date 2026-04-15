@@ -5,6 +5,53 @@
 :root {
   color-scheme: light;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --guava-bg: 255 249 236;
+  --guava-panel: 255 254 249;
+  --guava-panel-alt: 255 243 201;
+  --guava-border: 230 211 154;
+  --guava-accent: 243 200 75;
+  --guava-accent-muted: 253 233 164;
+  --guava-text: 60 44 15;
+  --guava-text-muted: 125 104 64;
+  --guava-body-top: 243 200 75;
+  --guava-body-bottom-start: 255 253 244;
+  --guava-body-bottom-end: 255 247 227;
+  --guava-scroll-thumb: 215 191 122;
+  --guava-white-rgb: 255 255 255;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --guava-bg: 247 247 248;
+  --guava-panel: 255 255 255;
+  --guava-panel-alt: 238 239 242;
+  --guava-border: 214 217 223;
+  --guava-accent: 178 200 56;
+  --guava-accent-muted: 232 242 182;
+  --guava-text: 24 26 32;
+  --guava-text-muted: 101 107 119;
+  --guava-body-top: 206 220 156;
+  --guava-body-bottom-start: 255 255 255;
+  --guava-body-bottom-end: 241 243 247;
+  --guava-scroll-thumb: 196 201 210;
+  --guava-white-rgb: 255 255 255;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --guava-bg: 12 12 14;
+  --guava-panel: 22 22 26;
+  --guava-panel-alt: 34 34 40;
+  --guava-border: 61 61 71;
+  --guava-accent: 38 190 182;
+  --guava-accent-muted: 21 83 81;
+  --guava-text: 239 239 242;
+  --guava-text-muted: 157 157 168;
+  --guava-body-top: 19 77 74;
+  --guava-body-bottom-start: 18 18 21;
+  --guava-body-bottom-end: 8 8 10;
+  --guava-scroll-thumb: 86 86 96;
+  --guava-white-rgb: 48 48 56;
 }
 
 html,
@@ -16,8 +63,9 @@ body,
 body {
   margin: 0;
   background:
-    radial-gradient(circle at top, rgba(243, 200, 75, 0.24), transparent 28%),
-    linear-gradient(180deg, #fffdf4 0%, #fff7e3 100%);
+    radial-gradient(circle at top, rgb(var(--guava-body-top) / 0.24), transparent 28%),
+    linear-gradient(180deg, rgb(var(--guava-body-bottom-start)) 0%, rgb(var(--guava-body-bottom-end)) 100%);
+  color: rgb(var(--guava-text));
 }
 
 * {
@@ -30,7 +78,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d7bf7a;
+  background: rgb(var(--guava-scroll-thumb));
   border-radius: 999px;
 }
 
@@ -39,5 +87,9 @@ body {
 }
 
 input[type="range"] {
-  accent-color: #f3c84b;
+  accent-color: rgb(var(--guava-accent));
+}
+
+input::placeholder {
+  color: rgb(var(--guava-text-muted) / 0.9);
 }

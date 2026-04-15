@@ -37,6 +37,14 @@ export interface Artist {
   album?: AlbumSummary[];
 }
 
+export interface ArtistInfo {
+  biography?: string;
+  smallImageUrl?: string;
+  mediumImageUrl?: string;
+  largeImageUrl?: string;
+  lastFmUrl?: string;
+}
+
 export interface AlbumSummary {
   id: string;
   artist?: string;
@@ -77,7 +85,9 @@ export interface QueueTrack extends Track {
   streamUrl: string;
 }
 
-export type LibraryView = "artists" | "albums" | "search" | "queue";
+export type LibraryView = "artists" | "albums" | "search" | "queue" | "settings";
+
+export type AppTheme = "digital-sunset" | "light" | "dark";
 
 declare global {
   interface Window {

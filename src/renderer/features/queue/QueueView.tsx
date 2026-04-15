@@ -19,7 +19,7 @@ export function QueueView() {
         </div>
         <button
           onClick={clear}
-          className="rounded-2xl border border-guava-border px-4 py-3 text-sm text-guava-textMuted transition hover:text-guava-text"
+          className="rounded-[4px] bg-white/55 px-4 py-3 text-sm text-guava-textMuted transition hover:bg-white/80 hover:text-guava-text"
         >
           Clear queue
         </button>
@@ -29,10 +29,10 @@ export function QueueView() {
         {tracks.map((track, index) => (
           <div
             key={`${track.id}-${index}`}
-            className={`grid grid-cols-[minmax(0,1fr)_120px_220px] items-center gap-4 rounded-2xl border px-4 py-4 ${
+            className={`grid grid-cols-[minmax(0,1fr)_120px_220px] items-center gap-4 rounded-[4px] px-4 py-4 ${
               index === currentIndex
-                ? "border-guava-accent bg-guava-accentMuted/30"
-                : "border-guava-border bg-guava-panel/80"
+                ? "bg-guava-accentMuted/30"
+                : "bg-guava-panel/80"
             }`}
           >
             <button onClick={() => void playerService.playTrack(index)} className="min-w-0 text-left">
@@ -45,19 +45,19 @@ export function QueueView() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => moveTrack(index, Math.max(0, index - 1))}
-                className="rounded-xl border border-guava-border px-3 py-2 text-xs uppercase tracking-[0.2em] text-guava-textMuted transition hover:text-guava-text"
+                className="rounded-[4px] bg-white/65 px-3 py-2 text-xs uppercase tracking-[0.2em] text-guava-textMuted transition hover:bg-white hover:text-guava-text"
               >
                 Up
               </button>
               <button
                 onClick={() => moveTrack(index, Math.min(tracks.length - 1, index + 1))}
-                className="rounded-xl border border-guava-border px-3 py-2 text-xs uppercase tracking-[0.2em] text-guava-textMuted transition hover:text-guava-text"
+                className="rounded-[4px] bg-white/65 px-3 py-2 text-xs uppercase tracking-[0.2em] text-guava-textMuted transition hover:bg-white hover:text-guava-text"
               >
                 Down
               </button>
               <button
                 onClick={() => removeTrack(track.id)}
-                className="rounded-xl border border-guava-border px-3 py-2 text-xs uppercase tracking-[0.2em] text-guava-textMuted transition hover:text-guava-text"
+                className="rounded-[4px] bg-white/65 px-3 py-2 text-xs uppercase tracking-[0.2em] text-guava-textMuted transition hover:bg-white hover:text-guava-text"
               >
                 Remove
               </button>
@@ -66,7 +66,7 @@ export function QueueView() {
         ))}
 
         {tracks.length === 0 ? (
-          <div className="rounded-[28px] border border-dashed border-guava-border bg-guava-panel/70 p-8 text-sm text-guava-textMuted">
+          <div className="rounded-[4px] bg-guava-panel/70 p-8 text-sm text-guava-textMuted">
             Queue is empty. Start from an album or search result to add something here.
           </div>
         ) : null}

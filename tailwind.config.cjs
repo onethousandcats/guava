@@ -5,14 +5,14 @@ module.exports = {
     extend: {
       colors: {
         guava: {
-          bg: "#fff9ec",
-          panel: "#fffef9",
-          panelAlt: "#fff3c9",
-          border: "#e6d39a",
-          accent: "#f3c84b",
-          accentMuted: "#fde9a4",
-          text: "#3c2c0f",
-          textMuted: "#7d6840"
+          bg: "rgb(var(--guava-bg) / <alpha-value>)",
+          panel: "rgb(var(--guava-panel) / <alpha-value>)",
+          panelAlt: "rgb(var(--guava-panel-alt) / <alpha-value>)",
+          border: "rgb(var(--guava-border) / <alpha-value>)",
+          accent: "rgb(var(--guava-accent) / <alpha-value>)",
+          accentMuted: "rgb(var(--guava-accent-muted) / <alpha-value>)",
+          text: "rgb(var(--guava-text) / <alpha-value>)",
+          textMuted: "rgb(var(--guava-text-muted) / <alpha-value>)"
         }
       },
       boxShadow: {

@@ -2,6 +2,7 @@ import type {
   Album,
   AlbumSummary,
   Artist,
+  ArtistInfo,
   ArtistIndex,
   SearchResult,
   ServerProfile,
@@ -46,6 +47,17 @@ class SubsonicClient {
     return response.artist;
   }
 
+  async getArtistInfo(artistId: string, signal?: AbortSignal) {
+    const response = await this.request<{ artistInfo2: ArtistInfo }>(
+      "/rest/getArtistInfo2.view",
+      { id: artistId, count: 50, includeNotPresent: "true" },
+      this.requireProfile(),
+      { signal }
+    );
+
+    return response.artistInfo2;
+  }
+
   async getAlbum(albumId: string, signal?: AbortSignal) {
     const response = await this.request<{ album: Album }>(
       "/rest/getAlbum.view",
@@ -66,6 +78,17 @@ class SubsonicClient {
     );
 
     return response.albumList2.album;
+  }
+
+  async getTopSongs(artist: string, signal?: AbortSignal) {
+    const response = await this.request<{ topSongs: { song: Album["song"] } }>(
+      "/rest/getTopSongs.view",
+      { artist, count: 50 },
+      this.requireProfile(),
+      { signal }
+    );
+
+    return response.topSongs.song ?? [];
   }
 
   async search3(query: string, signal?: AbortSignal) {

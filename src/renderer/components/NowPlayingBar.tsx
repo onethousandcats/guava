@@ -1,7 +1,6 @@
 import { playerService } from "@/services/player/playerService";
 import { subsonicClient } from "@/services/subsonic/subsonicClient";
 import { usePlayerStore } from "@/store/playerStore";
-import { useQueueStore } from "@/store/queueStore";
 import { formatDuration } from "@/utils/format";
 
 export function NowPlayingBar() {
@@ -11,13 +10,12 @@ export function NowPlayingBar() {
   const duration = usePlayerStore((state) => state.duration);
   const volume = usePlayerStore((state) => state.volume);
   const setVolume = usePlayerStore((state) => state.setVolume);
-  const queueLength = useQueueStore((state) => state.tracks.length);
 
   return (
-    <footer className="border-t border-guava-border bg-guava-panel/95 px-6 py-4 backdrop-blur-xl">
-      <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_220px] items-center gap-6">
+    <footer className="bg-guava-panel/95 px-6 py-4 backdrop-blur-xl">
+      <div className="grid grid-cols-[minmax(0,1.3fr)_minmax(0,1.6fr)_220px] items-center gap-6">
         <div className="flex min-w-0 items-center gap-4">
-          <div className="h-14 w-14 overflow-hidden rounded-2xl bg-guava-panelAlt">
+          <div className="h-14 w-14 overflow-hidden rounded-[4px] bg-guava-panelAlt">
             {currentTrack?.coverArt ? (
               <img
                 src={subsonicClient.coverArtUrl(currentTrack.coverArt, 160)}
@@ -36,29 +34,31 @@ export function NowPlayingBar() {
           </div>
         </div>
 
-        <div>
-          <div className="mb-2 flex items-center justify-center gap-3">
+        <div className="flex items-center gap-4">
+          <div className="flex shrink-0 items-center gap-3">
             <button
               onClick={() => void playerService.skipPrevious()}
-              className="rounded-full border border-guava-border px-3 py-2 text-xs uppercase tracking-[0.2em] text-guava-textMuted transition hover:text-guava-text"
+              aria-label="Previous track"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/55 text-guava-textMuted transition hover:bg-white/80 hover:text-guava-text"
             >
-              Prev
+              <SkipPreviousIcon />
             </button>
             <button
               onClick={() => void playerService.togglePlayback()}
-              className="rounded-full bg-guava-accent px-5 py-2 text-sm font-semibold text-guava-text transition hover:brightness-110"
+              aria-label={isPlaying ? "Pause" : "Play"}
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-guava-accent text-guava-text transition hover:brightness-110"
             >
-              {isPlaying ? "Pause" : "Play"}
+              {isPlaying ? <PauseIcon /> : <PlayIcon />}
             </button>
             <button
               onClick={() => void playerService.skipNext()}
-              className="rounded-full border border-guava-border px-3 py-2 text-xs uppercase tracking-[0.2em] text-guava-textMuted transition hover:text-guava-text"
+              aria-label="Next track"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/55 text-guava-textMuted transition hover:bg-white/80 hover:text-guava-text"
             >
-              Next
+              <SkipNextIcon />
             </button>
           </div>
-
-          <div className="flex items-center gap-3 text-xs text-guava-textMuted">
+          <div className="flex min-w-0 flex-1 items-center gap-3 text-xs text-guava-textMuted">
             <span>{formatDuration(currentTime)}</span>
             <input
               type="range"
@@ -66,18 +66,17 @@ export function NowPlayingBar() {
               max={Math.max(duration, 1)}
               value={Math.min(currentTime, Math.max(duration, 1))}
               onChange={(event) => playerService.seek(Number(event.target.value))}
-              className="w-full"
+              className="w-full accent-guava-accent"
             />
             <span>{formatDuration(duration)}</span>
           </div>
         </div>
 
         <div className="justify-self-end">
-          <div className="mb-2 text-right text-xs uppercase tracking-[0.24em] text-guava-textMuted">
-            Queue {queueLength}
-          </div>
           <div className="flex items-center gap-3">
-            <span className="text-xs text-guava-textMuted">Vol</span>
+            <span className="text-guava-textMuted">
+              <VolumeIcon />
+            </span>
             <input
               type="range"
               min={0}
@@ -91,5 +90,45 @@ export function NowPlayingBar() {
         </div>
       </div>
     </footer>
+  );
+}
+
+function PlayIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+      <path d="M8 6.5v11l9-5.5-9-5.5Z" />
+    </svg>
+  );
+}
+
+function PauseIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+      <path d="M7 6h3v12H7zM14 6h3v12h-3z" />
+    </svg>
+  );
+}
+
+function SkipPreviousIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+      <path d="M7 6h2v12H7zM10 12l8 6V6z" />
+    </svg>
+  );
+}
+
+function SkipNextIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+      <path d="M15 6h2v12h-2zM6 18l8-6-8-6z" />
+    </svg>
+  );
+}
+
+function VolumeIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+      <path d="M14 5.5 9.9 9H6v6h3.9l4.1 3.5V5.5Zm2.8 2.2-1.1 1.1a4.5 4.5 0 0 1 0 6.4l1.1 1.1a6 6 0 0 0 0-8.6Zm2.5-2.5-1.1 1.1a8 8 0 0 1 0 11.4l1.1 1.1a9.5 9.5 0 0 0 0-13.6Z" />
+    </svg>
   );
 }

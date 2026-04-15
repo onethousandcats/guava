@@ -5,6 +5,7 @@ import { ArtistsView } from "@/features/library/ArtistsView";
 import { AlbumsView } from "@/features/library/AlbumsView";
 import { SearchView } from "@/features/search/SearchView";
 import { QueueView } from "@/features/queue/QueueView";
+import { SettingsView } from "@/features/settings/SettingsView";
 import { useNavigationStore } from "@/store/navigationStore";
 
 export function AppShell() {
@@ -20,6 +21,8 @@ export function AppShell() {
         return <SearchView />;
       case "queue":
         return <QueueView />;
+      case "settings":
+        return <SettingsView />;
       default:
         return null;
     }
