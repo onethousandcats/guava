@@ -66,6 +66,7 @@ body {
     radial-gradient(circle at top, rgb(var(--guava-body-top) / 0.24), transparent 28%),
     linear-gradient(180deg, rgb(var(--guava-body-bottom-start)) 0%, rgb(var(--guava-body-bottom-end)) 100%);
   color: rgb(var(--guava-text));
+  user-select: none;
 }
 
 * {
@@ -92,4 +93,18 @@ input[type="range"] {
 
 input::placeholder {
   color: rgb(var(--guava-text-muted) / 0.9);
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  user-select: text;
+}
+
+.titlebar-drag {
+  -webkit-app-region: drag;
+}
+
+.titlebar-no-drag {
+  -webkit-app-region: no-drag;
 }

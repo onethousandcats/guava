@@ -93,6 +93,12 @@ declare global {
   interface Window {
     guava?: {
       md5: (value: string) => string;
+      windowControls: {
+        minimize: () => void;
+        toggleMaximize: () => void;
+        close: () => void;
+        onStateChange: (listener: (state: { isMaximized: boolean }) => void) => () => void;
+      };
       platform: string;
       versions: {
         chrome: string;

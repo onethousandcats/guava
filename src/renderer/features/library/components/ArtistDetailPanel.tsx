@@ -26,7 +26,7 @@ export function ArtistDetailPanel() {
     enabled: Boolean(artistQuery.data?.name)
   });
   const albumTracksQuery = useQuery({
-    queryKey: ["artist-album-tracks", selectedArtistId, artistQuery.data?.album?.map((album) => album.id).join(",")],
+    queryKey: ["artist-album-tracks", selectedArtistId, artistQuery.data?.album?.map((album) => album.id)?.join(",")],
     queryFn: async ({ signal }) => {
       const albums = artistQuery.data?.album ?? [];
       const details = await Promise.all(albums.map((album) => subsonicClient.getAlbum(album.id, signal)));
